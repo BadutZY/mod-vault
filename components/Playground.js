@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { Pixel, toast } from "./Minecraft";
 
 const MATS = [["plank", "Plank"], ["stick", "Stick"], ["gem", "Gem"], ["string", "Thread"]];
-// 9 cells, "." = empty, one letter per material
 const CODE = { plank: "p", stick: "s", gem: "g", string: "t" };
 const RECIPES = [
   { name: "Pickaxe", out: "pickaxe", grid: "ggg.s..s." },
@@ -96,7 +95,6 @@ function Tnt() {
   );
 }
 
-// A short original chiptune loop, synthesised in the browser (no audio files)
 const TUNE = [392, 523, 659, 587, 523, 440, 494, 0, 349, 440, 523, 659, 587, 494, 392, 0];
 
 function Jukebox() {

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// 5x5 block letters for the giant footer wordmark
 const FONT = {
   M: ["X...X", "XX.XX", "X.X.X", "X...X", "X...X"],
   O: [".XXX.", "X...X", "X...X", "X...X", ".XXX."],

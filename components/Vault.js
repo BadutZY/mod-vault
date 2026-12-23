@@ -11,7 +11,6 @@ import { Nav, Icon, Art, Chips, num, ago, DOWN, HEART, CLOCK, SEARCH } from "./u
 
 const SLOTS = ["All", "Fabric", "Forge", "NeoForge", "Quilt"];
 
-// Loaders first, then a few tags: keeps every card the same slim height
 const chips = (m) => {
   const all = [...new Set([...m.loaders, ...(m.tags ?? [])])];
   return all.length > 4 ? [...all.slice(0, 3), `+${all.length - 3}`] : all;

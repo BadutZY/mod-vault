@@ -8,7 +8,6 @@ import ModTabs from "@/components/ModTabs";
 import Sidebar from "@/components/Sidebar";
 import { Nav, Art, Icon, num, DOWN, HEART } from "@/components/ui";
 
-// Rendered per request so the skeleton can show at once. API responses are still cached by fetch().
 async function Details({ mod }) {
   const d = await getDetail(mod);
   return (
@@ -27,7 +26,7 @@ export default async function ModPage({ params }) {
   const { mods, errors } = await getMods();
   const mod = mods.find((m) => m.slug === slug);
   if (!mod) {
-    if (errors.length) throw new Error("Failed to load mod sources"); // avoid caching a false 404
+    if (errors.length) throw new Error("Failed to load mod sources");
     notFound();
   }
   return (

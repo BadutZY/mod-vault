@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
 export default function Template({ children }) {
   const path = usePathname();
-  // Mod pages always open at the top. Home keeps its position when going back.
   useLayoutEffect(() => {
     if (path.startsWith("/mod/")) window.scrollTo({ top: 0, behavior: "instant" });
   }, [path]);

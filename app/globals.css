@@ -1,5 +1,3 @@
-/* Design tokens: the same black / white / grey family as rizkymp.my.id.
-   Orange (--acc) is reserved for small signals only: focus, progress, active markers. */
 :root{--bg:#000;--fg:#fff;--mut:#8c8c8c;--line:#262626;--soft:#101010;--acc:#e0700f;--b:3px solid var(--fg);--sh:var(--fg);--dot:#ffffff1f;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(16px,4vw,48px);--max:1280px;--font:"Bricolage Grotesque",system-ui,sans-serif;color-scheme:dark}
 :root[data-theme=light]{--bg:#fff;--fg:#000;--mut:#5f5f5f;--line:#dedede;--soft:#f1f1f1;--acc:#b85500;--dot:#0000001f;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -13,7 +11,6 @@ img{max-width:100%}
 .wrap,main,.page{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:var(--b);background:var(--bg);color:var(--fg);font-weight:700;text-decoration:none;box-shadow:5px 5px 0 var(--sh);transition:translate .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,color .25s}
 .btn:hover{translate:3px 3px;box-shadow:2px 2px 0 var(--sh)}
 .btn:active{translate:5px 5px;box-shadow:0 0 0 var(--sh)}
@@ -21,7 +18,6 @@ img{max-width:100%}
 .btn.solid:hover{box-shadow:2px 2px 0 var(--mut)}
 .btn:disabled{opacity:.45;cursor:default}
 
-/* ---------- navigation ---------- */
 .topbar{border-bottom:var(--b);background:var(--bg);position:relative;z-index:10}
 .topbar nav{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:var(--max);margin-inline:auto;padding:14px var(--pad)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
@@ -40,7 +36,6 @@ img{max-width:100%}
 [data-theme=dark] .moon{opacity:1;transform:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
-/* ---------- hero ---------- */
 header.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px;max-width:var(--max);margin-inline:auto;padding:56px var(--pad) 64px;position:relative}
 .hero h1{font-size:clamp(64px,11.5vw,156px);line-height:.95}
 .hero h1 span{display:block;width:fit-content}
@@ -54,7 +49,6 @@ dt{font:12px Silkscreen,monospace}
 dd{font-size:30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 
-/* ---------- tape ---------- */
 .tape-wrap{overflow:hidden;padding-block:14px}
 .tape{background:var(--fg);color:var(--bg);border-block:3px solid var(--fg);overflow:hidden;rotate:-1.5deg;scale:1.03}
 .tape div{display:flex;width:max-content;animation:run 40s linear infinite}
@@ -62,12 +56,10 @@ dd{font-size:30px}
 .tape span:after{content:"";width:9px;height:9px;background:var(--acc)}
 @keyframes run{to{translate:-50%}}
 
-/* ---------- section heading ---------- */
 .sec-head{margin-bottom:32px;text-align:center}
 .sec-head p{font:12px Silkscreen,monospace;color:var(--mut)}
 .sec-head h2{font-size:clamp(28px,5vw,48px);line-height:1.15;margin-top:6px}
 
-/* ---------- vault toolbar ---------- */
 main{padding-block:72px;min-height:60vh}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-bottom:32px}
 .search{display:flex;align-items:center;gap:10px;padding:0 14px;border:var(--b);background:var(--bg);box-shadow:5px 5px 0 var(--mut)}
@@ -81,7 +73,6 @@ main{padding-block:72px;min-height:60vh}
 .warn{border:3px dashed var(--fg);background:var(--soft);padding:14px 18px;margin-block:24px;font-weight:700}
 .warn:before{content:"!";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;background:var(--acc);color:#000;font-family:Silkscreen,monospace}
 
-/* ---------- mod cards ---------- */
 .list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .list>li,.list>li>div,.row{height:100%}
 .row{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:16px;padding:16px 16px 0;background:var(--bg);border:var(--b);box-shadow:6px 6px 0 var(--mut);text-decoration:none;transition:translate .35s var(--ease),box-shadow .35s var(--ease)}
@@ -98,7 +89,6 @@ main{padding-block:72px;min-height:60vh}
 .stat span,.meta span{display:inline-flex;gap:6px;align-items:center}
 .stat .go{margin-left:auto;transition:translate .3s var(--ease)}.row:hover .go{translate:5px 0}
 
-/* ---------- mod detail ---------- */
 .page{padding-block:32px 72px;min-height:80vh}
 .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:3px solid var(--fg)}
 .head{display:flex;gap:20px;align-items:center;border-bottom:var(--b);padding-bottom:24px;margin:24px 0}
@@ -153,7 +143,6 @@ tr:hover .badge{rotate:-8deg}
 .prose :is(h1,h2,h3){line-height:1.3}.prose h1{font-size:28px}.prose h2{font-size:22px}.prose h3{font-size:18px}
 .prose :is(h1,h2){border-bottom:var(--b);padding-bottom:8px}
 .prose a{text-decoration:underline 2px;text-underline-offset:3px}
-/* images keep their own proportions at every screen width */
 .prose :is(img,video){max-width:100%;vertical-align:middle;object-fit:contain}
 .prose img:not([height]),.prose video{height:auto}
 .prose iframe{width:100%;max-width:100%;aspect-ratio:16/9;height:auto}
@@ -170,7 +159,6 @@ tr:hover .badge{rotate:-8deg}
 .sk-stack{display:flex;flex-direction:column;gap:14px}.sk-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
 
-/* ---------- responsive ---------- */
 @media(max-width:940px){
   .list{grid-template-columns:minmax(0,1fr)}
   .cols{grid-template-columns:minmax(0,1fr)}
@@ -214,7 +202,6 @@ tr:hover .badge{rotate:-8deg}
   .filters>input{min-height:44px}
   .trigger .name{flex:1;text-align:left}
   .menu{width:100%}
-  /* versions table becomes one tidy card per version */
   .box.scroll{overflow:visible;padding:0 14px}
   .box.scroll table,.box.scroll tbody{display:block}
   .box.scroll thead{display:none}

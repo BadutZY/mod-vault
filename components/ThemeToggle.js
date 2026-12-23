@@ -13,7 +13,6 @@ export default function ThemeToggle() {
     const b = e.currentTarget.getBoundingClientRect();
     const x = b.left + b.width / 2, y = b.top + b.height / 2;
     const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 2;
-    // Comic burst: a spiky star that grows and spins out of the button
     const star = (r, turn) => `polygon(${Array.from({ length: 28 }, (_, i) => {
       const a = (i * Math.PI) / 14 + turn, d = i % 2 ? r * 0.55 : r;
       return `${x + d * Math.cos(a)}px ${y + d * Math.sin(a)}px`;
