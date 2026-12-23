@@ -1,0 +1,34 @@
+[
+  {
+    "id": "x-ray",
+    "name": "X-Ray Survival",
+    "summary": "X-Ray client-side untuk survival single player. Pilih block yang terlihat lewat menu bergambar, on/off dengan keybind. Lava, air, dan block berbahaya tetap terlihat.",
+    "image": "/mods/fotos/xray-survival.png",
+    "files": [
+      {
+        "file": "/mods/files/xray-survival-1.0.0+26.3.jar",
+        "version": "1.0.0",
+        "type": "release",
+        "game": ["26.3"],
+        "loaders": ["Fabric"],
+        "date": "2026-12-23"
+      }
+    ]
+  },
+  {
+    "id": "spawn-all",
+    "name": "Spawn All MOD",
+    "summary": "All spawn eggs can be spawn in the spawner.",
+    "image": "/mods/fotos/spawn-all.webp",
+    "files": [
+      {
+        "file": "/mods/files/spawn-all-1.0.0.jar",
+        "version": "1.0.0",
+        "type": "release",
+        "game": ["1.21.4"],
+        "loaders": ["Fabric"],
+        "date": "2026-12-23"
+      }
+    ]
+  }
+]
