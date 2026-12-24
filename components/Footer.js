@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Reveal, { SplitText } from "./Reveal";
+import VaultLink from "./VaultLink";
 import BlockWord from "./BlockWord";
 import Logo from "./logos";
 import { Icon, OUT } from "./ui";
@@ -14,18 +16,19 @@ export default function Footer() {
       <div className="wrap">
         <div className="cta">
           <p className="kicker"><i />The vault is always open</p>
-          <h2>Mine it. Craft it.<br /><span>Play it.</span></h2>
+          <h2><SplitText text="Mine it. Craft it." /><br /><span className="alt"><SplitText text="Play it." start={4} /></span></h2>
           <div className="cta-row">
             <a className="btn solid" href={MAIN_URL}>Visit rizkymp.my.id <Icon d={OUT} size={16} /></a>
-            <Link className="btn" href="/#vault">Browse the mods</Link>
+            <VaultLink className="btn">Browse the mods</VaultLink>
           </div>
         </div>
+        <Reveal>
         <div className="foot-grid">
           <div>
             <p className="foot-cap">Explore</p>
             <ul>
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/#vault">All mods</Link></li>
+              <li><VaultLink>All mods</VaultLink></li>
             </ul>
           </div>
           <div>
@@ -45,8 +48,9 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        </Reveal>
       </div>
-      <BlockWord />
+      <Reveal variant="fade"><BlockWord /></Reveal>
       <div className="wrap">
         <div className="foot-bottom">
           <span>&copy; {new Date().getFullYear()} Rizky Maulana Putra (BadutZY)</span>

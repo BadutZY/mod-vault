@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MAIN_URL } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import { LOADER_ICONS } from "./loaders";
@@ -17,7 +18,7 @@ export function ago(date) {
 export const Icon = ({ d, size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d={d} /></svg>
 );
-export const Art = ({ m }) => m.image ? <img className="icon" src={m.image} alt="" /> : <span className="icon">{m.name[0]}</span>;
+export const Art = ({ m }) => m.image ? <Image className="icon" src={m.image} width={104} height={104} alt="" /> : <span className="icon">{m.name[0]}</span>;
 const label = (t) => {
   const [from, to] = t.split("|");
   return to ? <>{from}<span className="sr">to</span><Icon d="M3 12h17M15 7l5 5-5 5" size={12} />{to}</> : t;
@@ -29,7 +30,6 @@ export const Chips = ({ items }) => (
 );
 export const OUT = "M7 17L17 7M8 7h9v9";
 export const Nav = () => (
-  <div className="topbar">
     <nav aria-label="Main">
       <Link href="/" className="brand"><i /><span><b>Mod Vault</b><small>by BadutZY</small></span></Link>
       <div className="nav-actions">
@@ -37,5 +37,4 @@ export const Nav = () => (
         <ThemeToggle />
       </div>
     </nav>
-  </div>
 );

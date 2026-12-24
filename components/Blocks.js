@@ -55,7 +55,7 @@ export function MineBlock() {
       </div>
       <div className="hp" aria-hidden="true"><motion.i animate={{ scaleX: 1 - hits / HITS }} /></div>
       <p className="pixel">Tap to mine, drag to spin</p>
-      <div className="bag" aria-label={`${bag.length} items collected`}>
+      <div className="bag" role="group" aria-label={`${bag.length} items collected`}>
         <AnimatePresence mode="popLayout">
           {bag.slice(-5).map(({ item, id }) => (
             <motion.span key={id} layout initial={{ y: -80, scale: 0, rotate: -180 }} animate={{ y: 0, scale: 1, rotate: 0 }} exit={{ scale: 0 }} whileHover={{ y: -8, rotate: 12 }}>

@@ -1,12 +1,15 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import VaultLink from "@/components/VaultLink";
 import { BodySkeleton } from "@/components/Skeleton";
 import { notFound } from "next/navigation";
 import { getMods } from "@/lib/mods";
 import { getDetail } from "@/lib/detail";
+import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
+import { modSchema, modMetadata } from "@/lib/seo";
 import ModTabs from "@/components/ModTabs";
 import Sidebar from "@/components/Sidebar";
-import { Nav, Art, Icon, num, DOWN, HEART } from "@/components/ui";
+import { Art, Icon, num, DOWN, HEART } from "@/components/ui";
 
 async function Details({ mod }) {
   const d = await getDetail(mod);
@@ -21,6 +24,12 @@ async function Details({ mod }) {
   );
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const mod = (await getMods()).mods.find((m) => m.slug === slug);
+  return mod ? modMetadata(mod) : {};
+}
+
 export default async function ModPage({ params }) {
   const { slug } = await params;
   const { mods, errors } = await getMods();
@@ -31,9 +40,9 @@ export default async function ModPage({ params }) {
   }
   return (
     <>
-      <Nav />
       <main className="page">
-        <Link href="/#vault" className="back"><Icon d="M20 12H5M11 6l-6 6 6 6" size={16} />Back to Vault</Link>
+        <VaultLink restore className="back"><Icon d="M20 12H5M11 6l-6 6 6 6" size={16} />Back to Vault</VaultLink>
+        <Reveal>
         <div className="head">
           <Art m={mod} />
           <div>
@@ -45,7 +54,11 @@ export default async function ModPage({ params }) {
             </div>
           </div>
         </div>
-        <Suspense fallback={<BodySkeleton />}><Details mod={mod} /></Suspense>
+        </Reveal>
+        <Reveal delay={120}>
+          <Suspense fallback={<BodySkeleton />}><Details mod={mod} /></Suspense>
+        </Reveal>
+        <JsonLd data={modSchema(mod)} />
       </main>
     </>
   );

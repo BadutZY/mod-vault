@@ -1,5 +1,3 @@
-import { Nav } from "./ui";
-
 const Bar = ({ w = "100%", h = 18 }) => <div className="sk" style={{ width: w, height: h }} />;
 
 export function BodySkeleton() {
@@ -26,7 +24,6 @@ export function BodySkeleton() {
 export default function PageSkeleton() {
   return (
     <>
-      <Nav />
       <main className="page">
         <Bar w={140} />
         <div className="head">
